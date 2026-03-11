@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1.0,viewport-fit=cover">
+    <title>EP Questionnaire 1 - Precise Revision</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=DM+Sans:wght@300;400;500;600&family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --navy: #1b2d50; --teal: #2e8b7a; --teal-lt: #eaf4f2; --amber: #d97a2e; --border: #dde3ed; --bg: #f4f6fb;
+            --fh: 'Playfair Display', Georgia, serif; --fb: 'DM Sans', sans-serif; --bn: 'Hind Siliguri', sans-serif;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body { background: var(--bg); font-family: var(--fb); color: var(--navy); font-size: 16px; line-height: 1.5; }
+        .bn { font-family: var(--bn); display: block; font-size: 14px; color: #444; margin-top: 2px; font-weight: 500; }
+        .fw { max-width: 720px; margin: 0 auto; padding: 16px; padding-bottom: 140px; }
+        .intro { background: linear-gradient(135deg,#2e8b7a,#246b5c); color: white; padding: 20px; border-radius: 10px; margin-bottom: 16px; }
+        .card { background: #fff; border-radius: 10px; padding: 16px; margin-bottom: 12px; border: 1px solid var(--border); box-shadow: 0 2px 8px rgba(0,0,0,0.05); }
+        .card label { display: block; font-size: 13px; font-weight: 600; color: var(--navy); margin: 12px 0 6px 0; }
+        input, select, textarea { width: 100%; padding: 12px; border: 1.5px solid var(--border); border-radius: 8px; font-size: 16px; background: white; }
+        .sh { margin: 24px 0 12px; padding-top: 12px; border-top: 2px solid var(--border); }
+        .cg { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+        @media(max-width:500px){ .cg { grid-template-columns: 1fr; } }
+        .co, .ro { display: flex; align-items: center; gap: 10px; padding: 12px; border: 1.5px solid var(--border); border-radius: 8px; cursor: pointer; font-size: 14px; margin-bottom: 8px; }
+        .hint { font-size: 12px; color: #6b7280; font-style: italic; margin-bottom: 6px; display: block; line-height: 1.4; }
+        .priority-box { background: var(--bg); padding: 10px; border-radius: 6px; margin-top: 5px; display: none; border: 1px dashed var(--teal); }
+        .email-gate { background: linear-gradient(135deg,#2e8b7a,#246b5c); color: white; padding: 30px; border-radius: 12px; text-align: center; }
+        .content-gate { display: none; }
+        .content-gate.unlocked { display: block; }
+        .btn-group { position: fixed; bottom: 0; left: 0; right: 0; background: white; border-top: 1px solid var(--border); padding: 15px; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; z-index: 1000; max-width: 752px; margin: 0 auto; }
+        .btn { padding: 14px; border-radius: 8px; border: none; font-size: 14px; font-weight: 700; cursor: pointer; }
+        .btp { background: var(--teal); color: white; }
+        .bts { background: #eee; color: var(--navy); }
+        #reportModal { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.8); z-index: 2000; padding: 10px; }
+        .report-inner { background: white; border-radius: 12px; max-width: 700px; margin: auto; height: 90vh; display: flex; flex-direction: column; }
+        #reportText { flex-grow: 1; overflow-y: auto; padding: 15px; font-family: monospace; font-size: 11px; white-space: pre-wrap; }
+    </style>
+</head>
+<body>
+
+<div class="fw">
+    <div id="emailGate" class="email-gate">
+        <h2>Educational Psychology Questionnaire 1</h2>
+        <span class="bn" style="color:white; font-size:18px">শিক্ষামূলক মনোবিজ্ঞান প্রশ্নাবলী ১</span>
+        <div class="card" style="text-align:left; margin-top:20px">
+            <label>Email Address / ইমেল ঠিকানা *</label>
+            <input type="email" id="parent_email_gate" placeholder="email@example.com">
+            <button class="btn btp" style="width:100%; margin-top:10px" onclick="unlockForm()">Continue / এগিয়ে যান</button>
+        </div>
+    </div>
+
+    <div id="contentGate" class="content-gate">
+        <div class="intro">
+            <h1>Child Details & Background</h1>
+            <span class="bn" style="color:white">বিবরণ ও পটভূমি</span>
+        </div>
+
+        <div class="sh"><h2>1. Child Details / সন্তানের বিবরণ</h2></div>
+        <div class="card">
+            <div class="cg">
+                <div><label>Surname / পদবী:</label><input type="text" id="child_surname" onchange="saveAll()"></div>
+                <div><label>Forename(s) / নাম:</label><input type="text" id="child_forename" onchange="saveAll()"></div>
+            </div>
+            <label>Home Address / বাসার ঠিকানা:</label><input type="text" id="home_address" onchange="saveAll()">
+            <label>Postcode / পোস্টকোড:</label><input type="text" id="postcode" onchange="saveAll()">
+            <div class="cg">
+                <div><label>Date of Birth / জন্ম তারিখ:</label><input type="date" id="dob" onchange="saveAll()"></div>
+                <div><label>Year Group / বর্তমান শ্রেণী:</label><input type="text" id="year_group" onchange="saveAll()"></div>
+            </div>
+            <label>School / বিদ্যালয়:</label><input type="text" id="school" onchange="saveAll()">
+            <div class="cg">
+                <div><label>Gender / লিঙ্গ:</label><input type="text" id="gender" onchange="saveAll()"></div>
+                <div><label>Ethnicity / জাতিগত পরিচয়:</label><input type="text" id="ethnicity" onchange="saveAll()"></div>
+            </div>
+            <label>Home Language(s) / বাসায় ব্যবহৃত ভাষা:</label><input type="text" id="home_language" onchange="saveAll()">
+        </div>
+
+        <div class="sh"><h2>2. Parent/Guardian Contact / অভিভাবকের তথ্য</h2></div>
+        <div class="card">
+            <label>Your Full Name / আপনার পূর্ণ নাম:</label><input type="text" id="parent_name" onchange="saveAll()">
+            <label>Today's Date / আজকের তারিখ:</label><input type="date" id="form_date" onchange="saveAll()">
+            <label>Telephone / ফোন নম্বর:</label><input type="tel" id="phone" onchange="saveAll()">
+            <label>Email Address / ইমেল ঠিকানা:</label><input type="email" id="parent_email" readonly>
+            <label>Best Time to Phone / ফোন করার সেরা সময়:</label><input type="text" id="best_time_phone" onchange="saveAll()">
+        </div>
+
+        <div class="sh"><h2>3. Detailed Background / বিস্তারিত পটভূমি</h2></div>
+        <div class="card">
+            <label>Country of Birth / কোন দেশে জন্ম হয়েছে?</label><input type="text" id="birth_country" onchange="saveAll()">
+            <label>Residential History / বসবাসের ইতিহাস (Has the child lived in other cities or countries? If so, when?):</label>
+            <span class="bn">সন্তান কি অন্য কোনো শহর বা দেশে বাস করেছে? যদি তাই হয়, কখন?</span>
+            <textarea id="other_places_lived" onchange="saveAll()"></textarea>
+            
+            <label>Year of Arrival in UK / ইউকে-তে আসার বছর:</label><input type="text" id="uk_arrival_year" onchange="saveAll()">
+            
+            <label>Who currently lives with the child? / বর্তমানে সন্তানের সাথে কে কে থাকে?</label>
+            <div class="cg">
+                <label class="co"><input type="checkbox" id="hh_mother" onchange="saveAll()"> Mother / মা</label>
+                <label class="co"><input type="checkbox" id="hh_father" onchange="saveAll()"> Father / বাবা</label>
+                <label class="co"><input type="checkbox" id="hh_sibling" onchange="saveAll()"> Siblings / ভাই-বোন</label>
+                <label class="co"><input type="checkbox" id="hh_grandparent" onchange="saveAll()"> Grandparents / দাদা-দাদী</label>
+            </div>
+            <label>Other household members / পরিবারের অন্য কোনো সদস্য:</label><input type="text" id="hh_other_text" onchange="saveAll()">
+            
+            <label>Languages spoken at home / বাসায় ব্যবহৃত ভাষাগুলি (Please list who speaks which language to the child):</label>
+            <span class="bn">দয়া করে উল্লেখ করুন কে সন্তানের সাথে কোন ভাষায় কথা বলেন।</span>
+            <textarea id="languages_home" onchange="saveAll()"></textarea>
+        </div>
+
+        <div class="sh"><h2>4. Health & Key Milestones / স্বাস্থ্য ও বিকাশের মাইলফলক</h2></div>
+        <div class="card">
+            <label>Complications during/after birth / জন্মের সময় বা পরের জটিলতা:</label>
+            <span class="bn">(E.g. prematurity, breathing issues, jaundice, infections / উদা: সময়ের আগে জন্ম, শ্বাসকষ্ট, জন্ডিস)</span>
+            <textarea id="birth_complications" onchange="saveAll()"></textarea>
+
+            <label>First months of life / জীবনের প্রথম কয়েক মাস:</label>
+            <span class="bn">(Describe health, feeding, and sleep patterns / স্বাস্থ্য, খাবার এবং ঘুমের ধরণ বর্ণনা করুন)</span>
+            <textarea id="postnatal_period" onchange="saveAll()"></textarea>
+
+            <label>Age when started sitting / একা বসা শুরু করার বয়স:</label>
+            <input type="text" id="ms_sitting" onchange="saveAll()">
+
+            <label>Did your child crawl on hands and knees? / আপনার সন্তান কি হাত ও হাঁটুতে ভর দিয়ে হামাগুড়ি দিয়েছিল?</label>
+            <div class="rg">
+                <label class="ro"><input type="radio" name="ms_crawl" value="Yes" onchange="saveAll()"> Yes / হ্যাঁ</label>
+                <label class="ro"><input type="radio" name="ms_crawl" value="No" onchange="saveAll()"> No / না</label>
+            </div>
+
+            <label>Age your child started walking / হাঁটতে শুরু করার বয়স:</label>
+            <input type="text" id="ms_walking" onchange="saveAll()">
+
+            <label>Age your child started talking / কথা বলতে শুরু করার বয়স:</label>
+            <input type="text" id="ms_talking" onchange="saveAll()">
+
+            <label>Age they became toilet trained (state if not yet) / টয়লেট প্রশিক্ষণ সম্পন্ন করার বয়স (না হলে উল্লেখ করুন):</label>
+            <input type="text" id="ms_toilet" onchange="saveAll()">
+
+            <label>When did you first notice any concerns? / আপনি প্রথম কবে কোনো উদ্বেগের বিষয় লক্ষ্য করেছিলেন?</label>
+            <input type="text" id="concern_date" onchange="saveAll()">
+
+            <label>What were they? / সেই উদ্বেগগুলো কী ছিল?</label>
+            <textarea id="concern_desc" onchange="saveAll()"></textarea>
+
+            <hr style="margin:20px 0; border:0; border-top:1px solid #eee">
+
+            <label>Confirmed Medical Diagnoses / নিশ্চিত কোনো রোগ নির্ণয়:</label>
+            <div class="cg">
+                <label class="co"><input type="checkbox" id="dx_adhd" onchange="saveAll()"> ADHD / মনোযোগের ঘাটতি</label>
+                <label class="co"><input type="checkbox" id="dx_aut" onchange="saveAll()"> Autism (ASD) / অটিজম</label>
+                <label class="co"><input type="checkbox" id="dx_dysl" onchange="saveAll()"> Dyslexia / পঠন অক্ষমতা</label>
+                <label class="co"><input type="checkbox" id="dx_dysc" onchange="saveAll()"> Dyscalculia / গণিত অক্ষমতা</label>
+                <label class="co"><input type="checkbox" id="dx_dysp" onchange="saveAll()"> Dyspraxia (DCD) / ডিসপ্রাক্সিয়া</label>
+                <label class="co"><input type="checkbox" id="dx_speech" onchange="saveAll()"> Speech & Language / ভাষা সমস্যা</label>
+                <label class="co"><input type="checkbox" id="dx_anx" onchange="saveAll()"> Anxiety & Depression / দুশ্চিন্তা ও বিষণ্ণতা</label>
+                <label class="co"><input type="checkbox" id="dx_hear" onchange="saveAll()"> Hearing Impairment / শ্রবণ সমস্যা</label>
+                <label class="co"><input type="checkbox" id="dx_vis" onchange="saveAll()"> Visual Impairment / দৃষ্টি সমস্যা</label>
+                <label class="co"><input type="checkbox" id="dx_epil" onchange="saveAll()"> Epilepsy / মৃগীরোগ</label>
+            </div>
+            <label>Other diagnosis / অন্যান্য রোগ নির্ণয়:</label>
+            <textarea id="dx_other" onchange="saveAll()"></textarea>
+
+            <label>Daily Medication / নিয়মিত ওষুধ:</label>
+            <textarea id="medication" onchange="saveAll()"></textarea>
+
+            <label>Serious accidents or illnesses / গুরুতর দুর্ঘটনা বা অসুস্থতা:</label>
+            <textarea id="accidents" onchange="saveAll()"></textarea>
+        </div>
+
+        <div class="sh"><h2>5. Support & Education / সহায়তা ও শিক্ষা</h2></div>
+        <div class="card">
+            <label>Social Care Involvement / সামাজিক সেবা:</label><textarea id="social_care" onchange="saveAll()"></textarea>
+            <label>UK Educational Settings / ইউকে-র স্কুল সমূহের তালিকা (List all previous schools and dates):</label>
+            <span class="bn">আগের সব স্কুল এবং তারিখের তালিকা দিন।</span>
+            <textarea id="school_history" onchange="saveAll()"></textarea>
+            <label>Current Support & Impact / বর্তমান সহায়তা ও প্রভাব:</label><textarea id="support_impact" onchange="saveAll()"></textarea>
+            <label>Previous Professional Reports / আগের পেশাদারী রিপোর্ট (SALT, OT, etc):</label><textarea id="prev_reports" onchange="saveAll()"></textarea>
+        </div>
+
+        <div class="sh"><h2>6. Main Areas of Concern / উদ্বেগের প্রধান ক্ষেত্রসমূহ</h2></div>
+        <div class="card">
+            <span class="hint">1 = Highest Priority / ১ = সর্বোচ্চ অগ্রাধিকার</span>
+            <label class="co"><input type="checkbox" id="p_cog" onchange="togglePriority('p_cog_div')"> Cognition & Learning / শিখন ও জ্ঞানীয়</label>
+            <div id="p_cog_div" class="priority-box">Priority: <select id="p_cog_v" onchange="saveAll()"><option value="">--</option><option>1</option><option>2</option><option>3</option><option>4</option></select></div>
+
+            <label class="co"><input type="checkbox" id="p_com" onchange="togglePriority('p_com_div')"> Communication & Interaction / যোগাযোগ</label>
+            <div id="p_com_div" class="priority-box">Priority: <select id="p_com_v" onchange="saveAll()"><option value="">--</option><option>1</option><option>2</option><option>3</option><option>4</option></select></div>
+
+            <label class="co"><input type="checkbox" id="p_sem" onchange="togglePriority('p_sem_div')"> Social & Mental Health / মানসিক স্বাস্থ্য</label>
+            <div id="p_sem_div" class="priority-box">Priority: <select id="p_sem_v" onchange="saveAll()"><option value="">--</option><option>1</option><option>2</option><option>3</option><option>4</option></select></div>
+
+            <label class="co"><input type="checkbox" id="p_phy" onchange="togglePriority('p_phy_div')"> Physical & Sensory / শারীরিক ও সংবেদনশীল</label>
+            <div id="p_phy_div" class="priority-box">Priority: <select id="p_phy_v" onchange="saveAll()"><option value="">--</option><option>1</option><option>2</option><option>3</option><option>4</option></select></div>
+
+            <label>Other concerns / অন্য কোনো উদ্বেগ:</label><textarea id="p_other" onchange="saveAll()"></textarea>
+        </div>
+    </div>
+</div>
+
+<div class="btn-group">
+    <button class="btn bts" onclick="previewR()">📋 Preview / প্রিভিউ</button>
+    <button class="btn btp" onclick="sendE()">📧 Send to EP / পাঠান</button>
+</div>
+
+<div id="reportModal">
+    <div class="report-inner">
+        <div style="padding:15px; border-bottom:1px solid #ddd; display:flex; justify-content:space-between; align-items:center">
+            <strong>Full Data Submission</strong>
+            <button onclick="closeR()" style="background:none; border:none; font-size:24px;">✕</button>
+        </div>
+        <pre id="reportText"></pre>
+        <div style="padding:15px; border-top:1px solid #ddd; display:grid; grid-template-columns: 1fr 1fr; gap:10px">
+            <button class="btn btp" onclick="copyR()">📋 Copy / কপি</button>
+            <button class="btn bts" onclick="closeR()">Close</button>
+        </div>
+    </div>
+</div>
+
+<script>
+const SK = 'ep_final_capture_v1';
+function gid(i){return document.getElementById(i);}
+
+function unlockForm(){
+    const e=gid('parent_email_gate').value;
+    if(!e||!e.includes('@')){alert('Valid email required');return;}
+    gid('parent_email').value=e;
+    gid('emailGate').style.display='none';
+    gid('contentGate').classList.add('unlocked');
+    saveAll();
+}
+
+function togglePriority(id){
+    const cb = id.replace('_div','');
+    gid(id).style.display = gid(cb).checked ? 'block' : 'none';
+    saveAll();
+}
+
+function saveAll(){
+    const d = {};
+    document.querySelectorAll('input, select, textarea').forEach(el => {
+        if(el.id) d[el.id] = (el.type==='checkbox') ? el.checked : el.value;
+    });
+    const crawl = document.querySelector('input[name="ms_crawl"]:checked');
+    if(crawl) d.ms_crawl = crawl.value;
+    d.unlocked = true;
+    localStorage.setItem(SK, JSON.stringify(d));
+}
+
+function loadAll(){
+    const d = JSON.parse(localStorage.getItem(SK)||'{}');
+    if(d.unlocked) { unlockForm(); }
+    Object.keys(d).forEach(k => {
+        const el = gid(k);
+        if(el) {
+            if(el.type==='checkbox') {
+                el.checked = d[k];
+                if(k.startsWith('p_') && !k.endsWith('_v')) togglePriority(k+'_div');
+            } else if(el.type!=='radio') el.value = d[k];
+        }
+    });
+    if(d.ms_crawl) {
+        document.querySelectorAll('input[name="ms_crawl"]').forEach(r => { if(r.value===d.ms_crawl) r.checked=true; });
+    }
+}
+
+function previewR(){
+    let r = `EP QUESTIONNAIRE 1 - FULL DATA\n================================\n\n`;
+    r += `[CHILD DETAILS]\nName: ${gid('child_forename').value} ${gid('child_surname').value}\nDOB: ${gid('dob').value} | Year: ${gid('year_group').value}\nLang: ${gid('home_language').value}\n\n`;
+    
+    r += `[BACKGROUND]\nBirth Country: ${gid('birth_country').value}\nRes History: ${gid('other_places_lived').value}\nArrival Year: ${gid('uk_arrival_year').value}\nLanguages in Home: ${gid('languages_home').value}\n\n`;
+
+    r += `[HEALTH & MILESTONES]\n`;
+    r += `- Birth Complications: ${gid('birth_complications').value}\n`;
+    r += `- Postnatal/First Months: ${gid('postnatal_period').value}\n`;
+    r += `- Sitting Age: ${gid('ms_sitting').value}\n`;
+    r += `- Crawled: ${document.querySelector('input[name="ms_crawl"]:checked')?.value || 'N/A'}\n`;
+    r += `- Walking Age: ${gid('ms_walking').value}\n`;
+    r += `- Talking Age: ${gid('ms_talking').value}\n`;
+    r += `- Toilet Trained: ${gid('ms_toilet').value}\n`;
+    r += `- First Concern Date: ${gid('concern_date').value}\n`;
+    r += `- Initial Concerns: ${gid('concern_desc').value}\n\n`;
+
+    r += `[DIAGNOSES & MEDS]\n`;
+    const dx = [];
+    if(gid('dx_adhd').checked) dx.push('ADHD');
+    if(gid('dx_aut').checked) dx.push('Autism');
+    if(gid('dx_dysl').checked) dx.push('Dyslexia');
+    if(gid('dx_dysc').checked) dx.push('Dyscalculia');
+    if(gid('dx_dysp').checked) dx.push('Dyspraxia');
+    if(gid('dx_speech').checked) dx.push('Speech/Lang');
+    if(gid('dx_anx').checked) dx.push('Anxiety');
+    if(gid('dx_hear').checked) dx.push('Hearing');
+    if(gid('dx_vis').checked) dx.push('Visual');
+    if(gid('dx_epil').checked) dx.push('Epilepsy');
+    r += `Confirmed: ${dx.join(', ') || 'None'}\nOther Dx: ${gid('dx_other').value}\nMedication: ${gid('medication').value}\nAccidents/Illness: ${gid('accidents').value}\n\n`;
+
+    r += `[EDUCATION & SUPPORT]\n`;
+    r += `- School History: ${gid('school_history').value}\n`;
+    r += `- Support Impact: ${gid('support_impact').value}\n`;
+    r += `- Previous Reports: ${gid('prev_reports').value}\n\n`;
+
+    r += `[PRIORITIES]\n`;
+    if(gid('p_cog').checked) r += `- Learning (Priority ${gid('p_cog_v').value})\n`;
+    if(gid('p_com').checked) r += `- Communication (Priority ${gid('p_com_v').value})\n`;
+    if(gid('p_sem').checked) r += `- Social/Mental (Priority ${gid('p_sem_v').value})\n`;
+    if(gid('p_phy').checked) r += `- Physical (Priority ${gid('p_phy_v').value})\n`;
+
+    gid('reportText').textContent = r;
+    gid('reportModal').style.display = 'block';
+}
+
+function closeR(){gid('reportModal').style.display='none';}
+function copyR(){ navigator.clipboard.writeText(gid('reportText').textContent); alert('Copied!'); }
+
+function sendE(){
+    previewR();
+    const b = encodeURIComponent(gid('reportText').textContent);
+    window.location.href = `mailto:popsukoffice@gmail.com?subject=Questionnaire 1 - ${gid('child_surname').value}&body=${b}`;
+}
+
+window.onload = loadAll;
+</script>
+</body>
+</html>
